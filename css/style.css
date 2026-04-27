@@ -1,0 +1,388 @@
+/* Paleta de Colores Nocturna [cite: 48, 155] */
+:root {
+    --bg-dark: #0a0a0b;
+    --card-bg: #1a1a1d;
+    --accent-gold: #ffb400;
+    --text-white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+}  
+
+.container { padding: 50px 10%; } 
+
+/* --- ESTILO DEL LOGO --- */
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800; /* Extra negrita para SABORES */
+    color: var(--text-white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent-gold); /* El color amarillo/dorado de la imagen */
+    font-weight: 400; /* Más delgado para crear contraste visual */
+    text-transform: none; /* "de la Noche" suele ir en minúsculas o tipo oración */
+    font-style: italic; /* Un toque elegante como se ve en el simulacro */
+    margin-left: 5px;
+}
+
+/* Efecto hover para que no sea plano */
+.logo:hover {
+    filter: brightness(1.2);
+    transition: 0.3s;
+}
+
+/* --- HEADER Y NAVEGACIÓN [cite: 159, 160] --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(10, 10, 11, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header ul { display: flex; list-style: none; gap: 20px; }
+header a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: bold; } 
+
+.menu-toggle {
+    display: none; /* Oculto por defecto */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Botón Comprar Entradas (Rectangular) [cite: 160] */
+.cta-yellow {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- HERO SECTION (Regla 3) [cite: 82, 161] --- */
+.hero {
+    height: 80vh;
+    /* Asegúrate de que la imagen 'fondo.jpg' esté en la carpeta 'img' [cite: 86] */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../img/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+.hero h1 { font-size: 3.5rem; margin: 0; line-height: 1.1; }
+.highlight { color: var(--accent-gold); margin-bottom: 20px; text-transform: uppercase; }
+
+/* Botón Conocer Más (Redondeado) [cite: 161] */
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 15px 35px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+} 
+
+/* --- SECCIÓN PRÓXIMAS FECHAS (TABLA HTML) --- */
+
+.table-container {
+    overflow-x: auto; /* Permite scroll horizontal en móviles si la tabla es muy ancha */
+    margin-top: 20px;
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina espacios entre bordes */
+    color: var(--text-white);
+    min-width: 600px; /* Evita que se amontone el texto en pantallas pequeñas */
+}
+
+/* Estilo de los encabezados */
+thead th {
+    background-color: var(--accent-gold);
+    color: #000;
+    text-align: left;
+    padding: 18px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- SECCIÓN PRÓXIMAS FECHAS (TABLA HTML) --- */
+
+.fechas h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.table-container {
+    overflow-x: auto; /* Permite scroll en móviles para que no se rompa */
+    background: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-white);
+    min-width: 700px; /* Asegura que la info no se amontone */
+}
+
+/* Encabezado dorado igual a la imagen */
+thead th {
+    background-color: var(--accent-gold);
+    color: #000;
+    text-align: left;
+    padding: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Celdas del cuerpo */
+tbody td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #2a2a2c;
+    font-size: 0.9rem;
+}
+
+/* Iconos de la tabla */
+table td i {
+    color: var(--accent-gold);
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+/* Fila resaltada o efectos de línea */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efecto al pasar el mouse (opcional para UX) */
+tbody tr:hover {
+    background-color: rgba(255, 180, 0, 0.03);
+}
+
+/* --- RESPONSIVE TABLA (Regla 4) --- */
+@media (max-width: 768px) {
+    .table-container {
+        margin: 0 -5%; /* Da un poco más de espacio en bordes móviles */
+    }
+}
+
+/* --- SECCIÓN SOBRE (Flexbox) [cite: 77, 173] --- */
+.sobre-layout {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.sobre-img img {
+    width: 280px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.sobre-lista {
+    border-left: 1px solid var(--accent-gold);
+    padding-left: 30px;
+}
+
+.features-list { list-style: none; padding: 0; }
+.features-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.features-list i { color: var(--accent-gold); }
+
+/* --- ZONAS TEMÁTICAS (Grid - Regla 2) [cite: 78, 184] --- */
+.grid-zonas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.zona-card {
+    background: #151518;
+    padding: 30px 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Colores de iconos según imagen [cite: 190] */
+.gold { color: #ffb400; background: rgba(255, 180, 0, 0.1); }
+.red { color: #ff4d4d; background: rgba(255, 77, 77, 0.1); }
+.pink { color: #ff00ab; background: rgba(255, 0, 171, 0.1); }
+.teal { color: #00d4ff; background: rgba(0, 212, 255, 0.1); }
+.purple { color: #a600ff; background: rgba(166, 0, 255, 0.1); }
+
+/* --- GALERÍA (Grid) [cite: 186, 191] --- */
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.grid-galeria img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+
+/* Botón Ver Más (Outline) [cite: 191] */
+.btn-yellow-outline {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-gold);
+    padding: 12px 30px;
+    font-weight: bold;
+    display: block;
+    margin: 30px auto 0;
+    cursor: pointer;
+}
+
+/* --- FOOTER [cite: 188, 195] --- */
+footer { background: #050505; padding: 50px 0; border-top: 1px solid #222; }
+.footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+
+.footer-news input {
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    padding: 10px;
+    outline: none;
+}
+
+.footer-news button {
+    background: var(--accent-gold);
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVE (Regla 4) [cite: 89, 139] --- */
+@media (max-width: 1024px) {
+    .grid-zonas, .grid-galeria { grid-template-columns: repeat(2, 1fr); }
+    .sobre-layout { flex-direction: column; text-align: center; }
+    .sobre-lista { border-left: none; border-top: 1px solid var(--accent-gold); padding: 20px 0; }
+    .hero h1 { font-size: 2.2rem; }
+} 
+
+/* --- RESPONSIVE DESIGN (REGLA 4) --- */
+
+@media (max-width: 768px) {
+    /* 1. Ajustes del Header */
+    header {
+        padding: 15px 5%;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block; /* Aparece el botón de 3 rayitas */
+    }
+
+    .cta-yellow {
+        display: none; /* Se oculta para limpiar la vista móvil */
+    }
+
+    /* 2. Menú Desplegable Vertical */
+    header nav {
+        display: none; /* Oculto por defecto */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--card-bg);
+        border-bottom: 2px solid var(--accent-gold);
+        z-index: 1000;
+        padding: 20px 0;
+    }
+
+    header nav.active {
+        display: block; /* Se muestra al pulsar las rayitas */
+    }
+
+    header ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* 3. Hero Section */
+    .hero {
+        height: 60vh;
+        text-align: center;
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .hero h1 { font-size: 2rem; }
+
+    /* 4. Tabla Adaptada */
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    table {
+        min-width: 500px;
+    }
+
+    /* 5. Zonas Temáticas en Columnas (2 por fila) */
+    .grid-zonas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    /* 6. Galería Responsive (2 columnas) */
+    .grid-galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    /* 7. Footer Optimizado */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    } 
+
+    
+
+
+}
